@@ -54,7 +54,7 @@ static const char *JSONTAG = "JSON_PARSE";
 
 #define pin5 GPIO_NUM_35 // Photointerruptor pin
 
-static const int steps_per_revolution = 2038;
+static const int steps_per_revolution = 2048;
 
 static int step_case = 0;
 static volatile int currentstep = 0;
@@ -69,6 +69,7 @@ struct motorChange{
     int steps;
     char direction[4];
 };
+
 
 // Sets the motor pins based on the step case.
 void stepperStep(int step_case){
@@ -96,6 +97,12 @@ void stepperStep(int step_case){
             gpio_set_level(pin2, 0);
             gpio_set_level(pin3, 0);
             gpio_set_level(pin4, 1);
+        break;
+        case 4:
+            gpio_set_level(pin1, 0);
+            gpio_set_level(pin2, 0);
+            gpio_set_level(pin3, 0);
+            gpio_set_level(pin4, 0);
         break;
     }
 }
@@ -136,7 +143,7 @@ void spinSteps(struct motorChange change) {
         if (i % 100 == 0) {
                 vTaskDelay(1);
             }
-    }
+    } stepperStep(4);
 
 }
 
@@ -313,7 +320,7 @@ static esp_err_t motor_command_handler(httpd_req_t *req) {
 
     struct motorChange change = parse_json(buf);
 
-    setSpeed(14);
+    setSpeed(17);
     spinSteps(change);
 
     const char* resp_str = "<h1>TESTING</h1>";
