@@ -8,7 +8,7 @@ spin.addEventListener('click', commandMotor)
 
 function setAngle() {
     if (rotAngle.value != "custom"){
-    document.querySelector('textarea').value = String(Math.floor(parseFloat(rotAngle.value) * 2038))
+    document.querySelector('textarea').value = String(Math.floor(parseFloat(rotAngle.value) * 2048))
     } else {
       document.querySelector('textarea').value = ""
     }
